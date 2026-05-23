@@ -1,0 +1,79 @@
+﻿<Window x:Class="GreenhouseMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="Моніторинг мікроклімату теплиці" Height="600" Width="900"
+        Background="#F0F4F0">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="160"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="🌿 Система моніторингу теплиці"
+                   FontSize="20" FontWeight="Bold" Foreground="#2E7D32"
+                   Margin="0,0,0,12"/>
+
+        <!-- Картки показників -->
+        <UniformGrid Grid.Row="1" Rows="1" Columns="4" Margin="0,0,0,12">
+
+            <Border x:Name="CardTemp" CornerRadius="10" Margin="4" Padding="12" Background="#C8E6C9">
+                <StackPanel>
+                    <TextBlock Text="🌡 Температура" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock x:Name="LblTemp" Text="-- °C" FontSize="28" FontWeight="Bold" Foreground="#1B5E20"/>
+                    <TextBlock x:Name="LblTempStatus" Text="норма" Foreground="Gray" FontSize="11"/>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="CardHum" CornerRadius="10" Margin="4" Padding="12" Background="#C8E6C9">
+                <StackPanel>
+                    <TextBlock Text="💧 Вологість" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock x:Name="LblHum" Text="-- %" FontSize="28" FontWeight="Bold" Foreground="#1B5E20"/>
+                    <TextBlock x:Name="LblHumStatus" Text="норма" Foreground="Gray" FontSize="11"/>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="CardCO2" CornerRadius="10" Margin="4" Padding="12" Background="#C8E6C9">
+                <StackPanel>
+                    <TextBlock Text="🌫 CO₂" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock x:Name="LblCO2" Text="-- ppm" FontSize="28" FontWeight="Bold" Foreground="#1B5E20"/>
+                    <TextBlock x:Name="LblCO2Status" Text="норма" Foreground="Gray" FontSize="11"/>
+                </StackPanel>
+            </Border>
+
+            <Border x:Name="CardLight" CornerRadius="10" Margin="4" Padding="12" Background="#C8E6C9">
+                <StackPanel>
+                    <TextBlock Text="☀ Освітленість" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock x:Name="LblLight" Text="-- lux" FontSize="28" FontWeight="Bold" Foreground="#1B5E20"/>
+                    <TextBlock x:Name="LblLightStatus" Text="норма" Foreground="Gray" FontSize="11"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Графік OxyPlot -->
+        <oxy:PlotView Grid.Row="2" x:Name="Chart" Margin="0,0,0,12"/>
+
+        <!-- Статус-бар + кнопки -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="LblStatus" Grid.Column="0"
+                       Text="Очікування даних..." VerticalAlignment="Center"
+                       Foreground="Gray" FontSize="11"/>
+
+            <Button Grid.Column="1" Content="⚙ Налаштування"
+                    Margin="8,0,0,0" Padding="12,6" Click="BtnSettings_Click"/>
+
+            <Button Grid.Column="2" Content="📋 Історія"
+                    Margin="8,0,0,0" Padding="12,6" Click="BtnHistory_Click"/>
+        </Grid>
+    </Grid>
+</Window>
